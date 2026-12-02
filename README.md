@@ -14,7 +14,7 @@
 
 **Backend**
 
-`PHP` · `Laravel` · `Yii2` · `REST API`
+`PHP` · `Laravel` · `REST API`
 
 **Databases & Cache**
 
@@ -76,9 +76,9 @@
 * корзина;
 * оформление заказов.
 
-**Stack:** `Laravel` · `Vue` · `Inertia` · `MySQL` · `Docker`
+**Стек:** `Laravel` · `Vue` · `Inertia` · `MySQL` · `Docker`
 
-🔗 **Repository:** [github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-store](https://github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-store)
+🔗 **Репозиторий:** [github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-store](https://github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-store)
 
 ---
 
@@ -95,9 +95,9 @@ SPA-приложение с авторизацией и CRUD объявлени�
 * интеграция Laravel + Vue через Inertia;
 * Docker-окружение.
 
-**Stack:** `Laravel` · `Vue` · `Inertia` · `Laravel Breeze` · `TailwindCSS` · `Docker`
+**Стек:** `Laravel` · `Vue` · `Inertia` · `Laravel Breeze` · `TailwindCSS` · `Docker`
 
-🔗 **Repository:** [github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-chirps](https://github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-chirps)
+🔗 **Репозиторий:** [github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-chirps](https://github.com/Yaroslav-Pakhomov/docker-mysql-laravel-vue-spa-chirps)
 
 ---
 
@@ -105,7 +105,7 @@ SPA-приложение с авторизацией и CRUD объявлени�
 
 Работал с:
 
-`Drupal 9` · `RabbitMQ` · `ClickHouse` · `PhpSpreadsheet` · `Go`
+`Drupal 9` · `Yii2` · `RabbitMQ` · `ClickHouse` · `PhpSpreadsheet` · `Go`
 
 ---
 

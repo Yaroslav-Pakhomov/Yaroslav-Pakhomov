@@ -42,7 +42,7 @@
 
 ## [LedgerPay](https://github.com/Yaroslav-Pakhomov/ledgerpay-platform)
 
-Учебный портфельный проект · Fintech backend · серверная часть
+Учебный проект · Fintech backend · серверная часть
 
 **Стек:** Laravel 13 · PHP 8.5 · PostgreSQL · Redis · Horizon · Sanctum · Docker (Laravel Sail) · Vue 3 · Inertia · Git · GitHub Actions
 

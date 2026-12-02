@@ -42,37 +42,19 @@
 
 ## [LedgerPay](https://github.com/Yaroslav-Pakhomov/ledgerpay-platform)
 
-**Fintech backend / portfolio project**
+Учебный портфельный проект · Fintech backend · серверная часть
 
-`Laravel 13` · `PHP 8.5` · `PostgreSQL` · `Redis Queue` · `Sanctum` · `Docker` · `Vue 3` · `Inertia`
+**Стек:** Laravel 13 · PHP 8.5 · PostgreSQL · Redis · Horizon · Sanctum · Docker (Laravel Sail) · Vue 3 · Inertia · Git · GitHub Actions
 
-Backend-система для работы со счетами и денежными операциями.
+**Суть:** backend для счетов и **денежных транзакций** (пополнение, списание, перевод). REST API фиксирует заявку и ставит операцию в очередь; фоновый обработчик в **одной транзакции БД** меняет остатки, пишет **неизменяемый журнал проводок** и меняет статус. Консистентность и повтор запросов — в приоритете; промышленное ядро банка это не имитирует, зато показывает осознанный дизайн (ADR, тесты в репозитории).
 
-### Что реализовано
+**Деньги и надёжность:** идемпотентность (`Idempotency-Key`, ответы 201/200) · пессимистические блокировки (`lockForUpdate`) · **фиксированный порядок блокировки** счетов при переводах · суммы в минимальных единицах (без float) · **конкурентный доступ** (отдельные сценарии в тестах) · журнал аудита · детали ошибок в JSON (Problem Details) · сквозной **идентификатор запроса** (`X-Request-Id`)
 
-* REST API;
-* аутентификация через Laravel Sanctum;
-* deposit / withdrawal / transfer;
-* идемпотентность денежных операций через `Idempotency-Key`;
-* транзакции БД;
-* `SELECT ... FOR UPDATE` / `lockForUpdate()` для конкурентного доступа;
-* стабильный порядок блокировки счетов для снижения риска deadlock;
-* асинхронная обработка транзакций через Redis Queue;
-* immutable ledger;
-* audit log;
-* Problem Details JSON;
-* `X-Request-Id` и correlation logging;
-* OpenAPI / Swagger;
-* Feature Tests;
-* PHPStan / Larastan;
-* Rector;
-* Laravel Pint;
-* CI через GitHub Actions;
-* backoffice на Vue 3 + Inertia.
+**Асинхронность и интеграции:** очереди Redis, **Laravel Horizon** · **раздельные очереди по счёту** (параллельно разные счета, упорядоченно — один) · **паттерн outbox** (события в той же транзакции, что и данные) · **сверка** остатков с журналом · снимки баланса · приём внешних событий (**inbox**); в локальной среде опционально **Kafka**
 
-Проект демонстрирует подход к проектированию backend-систем, где важны консистентность данных, повторяемость запросов, конкурентный доступ и наблюдаемость.
+**Эксплуатация и качество:** проверки готовности (live/ready) и диагностика · **Prometheus** (метрики) · **OpenTelemetry** / распределённая трассировка (Jaeger локально) · **OpenAPI** · **PHPUnit** (функциональные и сценарии конкурентности) · **PHPStan (Larastan)** · Rector · Laravel Pint · непрерывная интеграция · **служебная панель** Vue 3 + Inertia (транзакции, журнал, аудит, сверка, outbox/inbox, метрики)
 
-🔗 **Repository:** [github.com/Yaroslav-Pakhomov/ledgerpay-platform](https://github.com/Yaroslav-Pakhomov/ledgerpay-platform)
+🔗 Репозиторий: [github.com/Yaroslav-Pakhomov/ledgerpay-platform](https://github.com/Yaroslav-Pakhomov/ledgerpay-platform)
 
 ---
 
